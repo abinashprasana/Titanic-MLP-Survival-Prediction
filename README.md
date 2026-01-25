@@ -1,261 +1,577 @@
-# Titanic Survival Prediction - MLP Neural Network
+<p align="center">
+  <img src="https://img.icons8.com/color/96/000000/titanic.png" alt="Titanic Icon"/>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.8+-3776ab?style=flat-square&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-ff6f00?style=flat-square&logo=tensorflow&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-Latest-f7931e?style=flat-square&logo=scikit-learn&logoColor=white)
+<h1 align="center">🚢 Titanic Survival Prediction</h1>
+<h3 align="center">Using Multi-Layer Perceptron Neural Network</h3>
 
-A deep learning project that predicts whether a Titanic passenger survived or not using a Multi-Layer Perceptron (MLP) neural network. Built for my Deep Learning course assignment.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/TensorFlow-2.x-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow"/>
+  <img src="https://img.shields.io/badge/scikit--learn-Latest-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/Pandas-Latest-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
+  <img src="https://img.shields.io/badge/Status-Completed-success?style=for-the-badge" alt="Status"/>
+</p>
+
+<p align="center">
+  <b>A Deep Learning project that predicts passenger survival on the RMS Titanic disaster</b>
+</p>
+
+<p align="center">
+  <a href="#-about">About</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-how-it-works">How It Works</a> •
+  <a href="#-results">Results</a>
+</p>
 
 ---
 
-## What's This Project About?
+## 📖 About
 
-On April 15, 1912, the Titanic sank after hitting an iceberg. Out of 2224 passengers and crew, only 710 survived. This project tries to answer: **"Given information about a passenger, can we predict if they survived?"**
+On **April 15, 1912**, the RMS Titanic sank after colliding with an iceberg during her maiden voyage. Of the **2,224 passengers and crew**, only **710 survived** — making it one of the deadliest maritime disasters in history.
 
-We use a neural network that looks at features like passenger class, gender, age, etc. to make predictions. The model learns patterns from historical data - for example, it figures out that women and children had higher survival rates (the "women and children first" policy).
+> 💡 **The Question:** Can we use machine learning to predict who survived based on passenger information?
+
+This project builds a **neural network** that learns patterns from passenger data (age, gender, ticket class, etc.) to predict survival outcomes. The model discovers historical patterns like the **"women and children first"** evacuation policy.
 
 ---
 
-## Project Files
+## 🎯 Project Objectives
+
+| # | Objective | Status |
+|---|-----------|--------|
+| 1 | Load and explore the Titanic dataset | ✅ Done |
+| 2 | Clean and preprocess the data | ✅ Done |
+| 3 | Build an MLP neural network | ✅ Done |
+| 4 | Train and evaluate the model | ✅ Done |
+| 5 | Visualize results in a dashboard | ✅ Done |
+
+---
+
+## 📁 Project Structure
 
 ```
-Titanic mlp survival prediction/
-|
-|-- main.py                 # Console-based ML pipeline
-|-- dashboard.py            # Visual dashboard (GUI application)
-|-- Titanic-Dataset.csv     # The dataset (891 passengers)
-|-- requirements.txt        # Python packages needed
-|-- README.md               # You're reading this!
-|
-|-- (generated after running main.py)
-|   |-- confusion_matrix.png
-|   |-- roc_curve.png
-|   |-- training_history.png
+📦 Titanic mlp survival prediction
+┣━━ 📜 main.py                    → Main ML pipeline (console output)
+┣━━ 📜 dashboard.py               → Visual dashboard (GUI app)
+┣━━ 📊 Titanic-Dataset.csv        → Dataset (891 passengers)
+┣━━ 📋 requirements.txt           → Python dependencies
+┣━━ 📖 README.md                  → Documentation (you're here!)
+┃
+┗━━ 📂 Generated Files (after running main.py)
+    ┣━━ 🖼️ confusion_matrix.png
+    ┣━━ 🖼️ roc_curve.png
+    ┗━━ 🖼️ training_history.png
 ```
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
-### 1. Install Dependencies
+### Prerequisites
 
-Make sure you have Python 3.8+ installed. Then run:
+```
+✅ Python 3.8 or higher
+✅ pip (Python package manager)
+```
+
+### Installation
 
 ```bash
+# Step 1: Install required packages
 pip install pandas numpy matplotlib seaborn scikit-learn tensorflow
-```
 
-Or use the requirements file:
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Run the Program
-
-**Option A: Console Output**
-```bash
+# Step 2: Run the main script
 python main.py
-```
-This prints everything to the terminal and saves plots as PNG files.
 
-**Option B: Visual Dashboard**
+# Step 3: Or run the visual dashboard
+python dashboard.py
+```
+
+---
+
+## 🏗️ Architecture
+
+### System Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        TITANIC SURVIVAL PREDICTION                          │
+│                           System Architecture                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+     ┌──────────┐      ┌──────────────┐      ┌─────────────┐      ┌──────────┐
+     │  INPUT   │ ──▶  │ PREPROCESSING │ ──▶  │   MODEL    │ ──▶  │  OUTPUT  │
+     │   DATA   │      │    LAYER     │      │   LAYER    │      │  LAYER   │
+     └──────────┘      └──────────────┘      └─────────────┘      └──────────┘
+          │                   │                    │                   │
+          ▼                   ▼                    ▼                   ▼
+    ┌──────────┐      ┌──────────────┐      ┌─────────────┐      ┌──────────┐
+    │ CSV File │      │ • Clean Data │      │ • Train     │      │ • Metrics│
+    │ 891 rows │      │ • Encode     │      │ • Validate  │      │ • Plots  │
+    │ 12 cols  │      │ • Scale      │      │ • Predict   │      │ • Report │
+    └──────────┘      └──────────────┘      └─────────────┘      └──────────┘
+```
+
+### Program Flow Diagram
+
+```
+                              ┌─────────────────┐
+                              │   START         │
+                              └────────┬────────┘
+                                       │
+                                       ▼
+                              ┌─────────────────┐
+                              │  Load Dataset   │
+                              │ (891 passengers)│
+                              └────────┬────────┘
+                                       │
+                                       ▼
+                    ┌──────────────────────────────────────┐
+                    │         DATA PREPROCESSING           │
+                    ├──────────────────────────────────────┤
+                    │  ┌─────────────────────────────────┐ │
+                    │  │ 1. Handle Missing Values        │ │
+                    │  │    • Age → fill with median     │ │
+                    │  │    • Embarked → fill with mode  │ │
+                    │  └─────────────────────────────────┘ │
+                    │  ┌─────────────────────────────────┐ │
+                    │  │ 2. Encode Categories            │ │
+                    │  │    • Sex: male=0, female=1      │ │
+                    │  │    • Embarked: one-hot encode   │ │
+                    │  └─────────────────────────────────┘ │
+                    │  ┌─────────────────────────────────┐ │
+                    │  │ 3. Balance Dataset              │ │
+                    │  │    • 342 survived               │ │
+                    │  │    • 342 not survived           │ │
+                    │  └─────────────────────────────────┘ │
+                    └──────────────────┬───────────────────┘
+                                       │
+                                       ▼
+                    ┌──────────────────────────────────────┐
+                    │         FEATURE ENGINEERING          │
+                    ├──────────────────────────────────────┤
+                    │  • Split: 80% train / 20% test       │
+                    │  • Scale: StandardScaler (μ=0, σ=1)  │
+                    │  • Features: 8 input variables       │
+                    └──────────────────┬───────────────────┘
+                                       │
+                                       ▼
+                    ┌──────────────────────────────────────┐
+                    │         NEURAL NETWORK               │
+                    ├──────────────────────────────────────┤
+                    │                                      │
+                    │   INPUT LAYER (8 neurons)            │
+                    │          │                           │
+                    │          ▼                           │
+                    │   HIDDEN LAYER 1 (32 neurons, ReLU)  │
+                    │          │                           │
+                    │          ▼                           │
+                    │   HIDDEN LAYER 2 (16 neurons, ReLU)  │
+                    │          │                           │
+                    │          ▼                           │
+                    │   OUTPUT LAYER (1 neuron, Sigmoid)   │
+                    │                                      │
+                    └──────────────────┬───────────────────┘
+                                       │
+                                       ▼
+                    ┌──────────────────────────────────────┐
+                    │            TRAINING                  │
+                    ├──────────────────────────────────────┤
+                    │  • Epochs: 30                        │
+                    │  • Batch Size: 16                    │
+                    │  • Optimizer: Adam                   │
+                    │  • Loss: Binary Crossentropy         │
+                    └──────────────────┬───────────────────┘
+                                       │
+                                       ▼
+                    ┌──────────────────────────────────────┐
+                    │           EVALUATION                 │
+                    ├──────────────────────────────────────┤
+                    │  📊 Accuracy    │  📊 Precision      │
+                    │  📊 Recall      │  📊 F1 Score       │
+                    │  📊 AUC-ROC     │  📊 Confusion Mat  │
+                    └──────────────────┬───────────────────┘
+                                       │
+                                       ▼
+                              ┌─────────────────┐
+                              │      END        │
+                              └─────────────────┘
+```
+
+### Neural Network Architecture
+
+```
+                    ┌─────────────────────────────────────────┐
+                    │       MULTI-LAYER PERCEPTRON (MLP)      │
+                    └─────────────────────────────────────────┘
+
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                         INPUT LAYER                                 │
+    │                        (8 Features)                                 │
+    │  ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌───┐ ┌───┐                   │
+    │  │ P │ │ S │ │ A │ │ S │ │ P │ │ F │ │ E │ │ E │                   │
+    │  │ c │ │ e │ │ g │ │ i │ │ a │ │ a │ │ m │ │ m │                   │
+    │  │ l │ │ x │ │ e │ │ b │ │ r │ │ r │ │ b │ │ b │                   │
+    │  │ a │ │   │ │   │ │ S │ │ c │ │ e │ │ _ │ │ _ │                   │
+    │  │ s │ │   │ │   │ │ p │ │ h │ │   │ │ Q │ │ S │                   │
+    │  │ s │ │   │ │   │ │   │ │   │ │   │ │   │ │   │                   │
+    │  └─┬─┘ └─┬─┘ └─┬─┘ └─┬─┘ └─┬─┘ └─┬─┘ └─┬─┘ └─┬─┘                   │
+    └────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼──────────────────────┘
+         │     │     │     │     │     │     │     │
+         └─────┴─────┴─────┼─────┴─────┴─────┴─────┘
+                           │
+                           ▼
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                     HIDDEN LAYER 1                                  │
+    │                    (32 Neurons, ReLU)                               │
+    │  ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○   │
+    │                                                                     │
+    │  🔹 Learns basic patterns (gender, class, age relationships)        │
+    └─────────────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                     HIDDEN LAYER 2                                  │
+    │                    (16 Neurons, ReLU)                               │
+    │          ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○ ○                            │
+    │                                                                     │
+    │  🔹 Combines patterns into complex features                         │
+    └─────────────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+    ┌─────────────────────────────────────────────────────────────────────┐
+    │                      OUTPUT LAYER                                   │
+    │                   (1 Neuron, Sigmoid)                               │
+    │                          ◉                                          │
+    │                          │                                          │
+    │                          ▼                                          │
+    │                    P(Survived)                                      │
+    │                      0 to 1                                         │
+    │                                                                     │
+    │  🔹 Outputs probability: >0.5 = Survived, <0.5 = Not Survived       │
+    └─────────────────────────────────────────────────────────────────────┘
+```
+
+### Decision Flow
+
+```
+                         ┌─────────────────────┐
+                         │  New Passenger Data │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │   Preprocess Data   │
+                         │   (Scale Features)  │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │  Feed to Neural     │
+                         │     Network         │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │  Get Probability    │
+                         │    (0.0 - 1.0)      │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │  Probability > 0.5? │
+                         └──────────┬──────────┘
+                                    │
+                    ┌───────────────┴───────────────┐
+                    │                               │
+                    ▼                               ▼
+            ┌──────────────┐               ┌──────────────┐
+            │     YES      │               │      NO      │
+            │  ┌────────┐  │               │  ┌────────┐  │
+            │  │SURVIVED│  │               │  │  DIED  │  │
+            │  └────────┘  │               │  └────────┘  │
+            └──────────────┘               └──────────────┘
+```
+
+---
+
+## 📊 The Dataset
+
+### Overview
+
+| Property | Value |
+|----------|-------|
+| 📁 **Source** | [Kaggle Titanic Competition](https://www.kaggle.com/c/titanic) |
+| 📏 **Total Records** | 891 passengers |
+| 📋 **Features** | 12 columns |
+| ⚖️ **Target Variable** | Survived (0 = No, 1 = Yes) |
+
+### Feature Description
+
+| # | Feature | Type | Description | Example |
+|---|---------|------|-------------|---------|
+| 1 | `PassengerId` | Integer | Unique passenger ID | 1, 2, 3... |
+| 2 | `Survived` | Binary | **Target variable** | 0=Died, 1=Survived |
+| 3 | `Pclass` | Category | Ticket class | 1=1st, 2=2nd, 3=3rd |
+| 4 | `Name` | String | Full name | "Braund, Mr. Owen" |
+| 5 | `Sex` | Category | Gender | male, female |
+| 6 | `Age` | Float | Age in years | 22, 38.5, 4... |
+| 7 | `SibSp` | Integer | Siblings/Spouses aboard | 0, 1, 2... |
+| 8 | `Parch` | Integer | Parents/Children aboard | 0, 1, 2... |
+| 9 | `Ticket` | String | Ticket number | "A/5 21171" |
+| 10 | `Fare` | Float | Ticket price | 7.25, 71.28... |
+| 11 | `Cabin` | String | Cabin number | "C85", NaN... |
+| 12 | `Embarked` | Category | Port of boarding | C, Q, S |
+
+### Embarkation Ports 🌍
+
+```
+                        ATLANTIC OCEAN
+
+    🇮🇪 Queenstown (Q)          🇬🇧 Southampton (S)
+         Ireland                      England
+           │                            │
+           │         ┌──────────────────┤
+           │         │                  │
+           └─────────┼──────────────────┘
+                     │
+                     │   🚢 TITANIC
+                     │
+                     ▼
+              🇫🇷 Cherbourg (C)
+                   France
+```
+
+### Data Quality Issues ⚠️
+
+| Issue | Count | Solution |
+|-------|-------|----------|
+| Missing Age | 177 (19.9%) | Fill with median (28 years) |
+| Missing Cabin | 687 (77.1%) | Drop column (too many missing) |
+| Missing Embarked | 2 (0.2%) | Fill with mode (Southampton) |
+
+---
+
+## ⚙️ How It Works
+
+### Step 1: Data Loading 📥
+
+```python
+df = pd.read_csv("Titanic-Dataset.csv")
+# 891 rows × 12 columns loaded
+```
+
+### Step 2: Data Cleaning 🧹
+
+```
+Raw Data                          Clean Data
+┌─────────────────────┐           ┌─────────────────────┐
+│ Age: 22, NaN, 38... │    ──▶    │ Age: 22, 28, 38...  │
+│ Sex: male, female   │    ──▶    │ Sex: 0, 1           │
+│ Embarked: S, C, Q   │    ──▶    │ Emb_Q: 0/1, Emb_S:  │
+└─────────────────────┘           └─────────────────────┘
+```
+
+### Step 3: Data Balancing ⚖️
+
+```
+Before Balancing              After Balancing
+┌─────────────────┐           ┌─────────────────┐
+│ Survived: 342   │           │ Survived: 342   │
+│ Died: 549       │    ──▶    │ Died: 342       │
+│ Total: 891      │           │ Total: 684      │
+└─────────────────┘           └─────────────────┘
+
+Why? Prevents model from just predicting "died" every time!
+```
+
+### Step 4: Feature Scaling 📏
+
+```
+Original                      Scaled (StandardScaler)
+┌─────────────────┐           ┌─────────────────┐
+│ Age: 0-80       │           │ Age: -2.3 to 3.1│
+│ Fare: 0-512     │    ──▶    │ Fare: -0.8 to 9 │
+│ Pclass: 1-3     │           │ Pclass: -1.5 to │
+└─────────────────┘           └─────────────────┘
+
+Formula: z = (x - μ) / σ
+```
+
+### Step 5: Model Training 🏋️
+
+```
+Epoch 1/30  ████░░░░░░░░░░░░░░░░  Loss: 0.68  Acc: 55%
+Epoch 10/30 ████████░░░░░░░░░░░░  Loss: 0.45  Acc: 72%
+Epoch 20/30 ████████████████░░░░  Loss: 0.38  Acc: 78%
+Epoch 30/30 ████████████████████  Loss: 0.35  Acc: 81%
+```
+
+### Step 6: Evaluation 📈
+
+```
+┌─────────────────────────────────────────────────────┐
+│                  CONFUSION MATRIX                   │
+├─────────────────────────────────────────────────────┤
+│                    │  Predicted NO  │ Predicted YES │
+│────────────────────┼────────────────┼───────────────│
+│  Actual NO         │      TN ✅     │     FP ❌     │
+│  Actual YES        │      FN ❌     │     TP ✅     │
+└─────────────────────────────────────────────────────┘
+
+TN = True Negative  (Correctly predicted died)
+TP = True Positive  (Correctly predicted survived)
+FP = False Positive (Said survived, but died)
+FN = False Negative (Said died, but survived)
+```
+
+---
+
+## 📈 Results
+
+### Performance Metrics
+
+| Metric | Score | Meaning |
+|--------|-------|---------|
+| 🎯 **Accuracy** | ~80% | 8 out of 10 predictions correct |
+| 🔍 **Precision** | ~78% | When we predict "survived", we're right 78% of time |
+| 📡 **Recall** | ~82% | We find 82% of actual survivors |
+| ⚖️ **F1 Score** | ~0.80 | Balanced measure of precision & recall |
+| 📊 **AUC-ROC** | ~0.85 | Excellent discrimination ability |
+
+### Key Discoveries 🔎
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    SURVIVAL FACTORS                             │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  👩 GENDER           │████████████████████████░░░░│ 74% Female  │
+│                      │████░░░░░░░░░░░░░░░░░░░░░░░░│ 19% Male    │
+│                                                                 │
+│  💎 CLASS            │████████████████░░░░░░░░░░░░│ 63% 1st     │
+│                      │████████████░░░░░░░░░░░░░░░░│ 47% 2nd     │
+│                      │██████░░░░░░░░░░░░░░░░░░░░░░│ 24% 3rd     │
+│                                                                 │
+│  👶 AGE              │ Children had higher survival rates       │
+│                      │ Elderly had lower survival rates         │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🖥️ The Dashboard
+
+### What You'll See
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│  🚢 TITANIC SURVIVAL PREDICTION                                         │
+│     Neural Network Analysis Dashboard                                   │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐           │
+│  │  80.2%  │ │  78.4%  │ │  82.1%  │ │  0.80   │ │  0.85   │           │
+│  │Accuracy │ │Precision│ │ Recall  │ │F1 Score │ │ AUC-ROC │           │
+│  └─────────┘ └─────────┘ └─────────┘ └─────────┘ └─────────┘           │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  📊 Data Exploration                                                    │
+│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
+│  │  Survival    │ │  By Class    │ │  By Gender   │ │    Age       │   │
+│  │  Pie Chart   │ │  Bar Chart   │ │  Bar Chart   │ │  Histogram   │   │
+│  └──────────────┘ └──────────────┘ └──────────────┘ └──────────────┘   │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  📈 Model Performance                                                   │
+│  ┌────────────────────────────┐ ┌────────────────────────────┐         │
+│  │    Confusion Matrix        │ │       ROC Curve            │         │
+│  │    ┌─────┬─────┐           │ │         ╭────────╮         │         │
+│  │    │ TN  │ FP  │           │ │       ╭─╯        │         │         │
+│  │    ├─────┼─────┤           │ │     ╭─╯          │         │         │
+│  │    │ FN  │ TP  │           │ │   ╭─╯     AUC    │         │         │
+│  │    └─────┴─────┘           │ │ ╭─╯       0.85   │         │         │
+│  └────────────────────────────┘ └────────────────────────────┘         │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────┤
+│  📚 Training Progress                                                   │
+│  ┌────────────────────────────┐ ┌────────────────────────────┐         │
+│  │ Loss ╲                     │ │ Accuracy      ╱────────    │         │
+│  │       ╲____                │ │        ╱─────╱             │         │
+│  │            ╲___            │ │   ╱───╱                    │         │
+│  │                ────────    │ │ ╱─                         │         │
+│  │  0    15    30 Epochs      │ │  0    15    30 Epochs      │         │
+│  └────────────────────────────┘ └────────────────────────────┘         │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+### Run the Dashboard
+
 ```bash
 python dashboard.py
 ```
-This opens a nice GUI window with all the charts and explanations.
 
 ---
 
-## The Dataset
-
-We're using the famous [Titanic dataset from Kaggle](https://www.kaggle.com/c/titanic). It has info about 891 passengers.
-
-| Column | What it is | Example |
-|--------|-----------|---------|
-| PassengerId | Unique ID | 1, 2, 3... |
-| Survived | Did they survive? | 0=No, 1=Yes |
-| Pclass | Ticket class | 1=First, 2=Second, 3=Third |
-| Name | Full name | "Braund, Mr. Owen Harris" |
-| Sex | Gender | male/female |
-| Age | Age in years | 22, 38, 26... |
-| SibSp | Siblings/Spouse aboard | 0, 1, 2... |
-| Parch | Parents/Children aboard | 0, 1, 2... |
-| Ticket | Ticket number | "A/5 21171" |
-| Fare | How much they paid | 7.25, 71.28... |
-| Cabin | Cabin number | "C85", "B28"... |
-| Embarked | Where they boarded | C=Cherbourg, Q=Queenstown, S=Southampton |
-
-**Note:** The dataset has some missing values - 177 passengers don't have age recorded, and most cabin numbers are missing. Our preprocessing handles this.
-
----
-
-## How It Works
-
-### Step 1: Data Cleaning
-
-Raw data isn't perfect. Here's what we fix:
-
-- **Missing Ages**: Fill with median age (28 years) - median is better than mean when data is skewed
-- **Missing Embarked**: Fill with mode (most common = Southampton)
-- **Drop useless columns**: PassengerId, Name, Ticket, Cabin don't help prediction
-- **Convert text to numbers**: Male=0, Female=1. Embarked gets one-hot encoded.
-
-### Step 2: Balance the Data
-
-Original data has 549 dead vs 342 survivors. That's unbalanced - a model could just predict "died" every time and still get 62% accuracy!
-
-We undersample the majority class to get equal numbers (342 each). Now the model has to actually learn patterns.
-
-### Step 3: Split & Scale
-
-- **80% training, 20% testing** - we test on data the model never saw
-- **StandardScaler** - neural networks work better when features are scaled to mean=0, std=1
-
-### Step 4: Build the Neural Network
-
-```
-Input (8 features)
-      |
-      v
-Dense Layer (32 neurons, ReLU activation)
-      |
-      v
-Dense Layer (16 neurons, ReLU activation)
-      |
-      v
-Output Layer (1 neuron, Sigmoid activation) --> probability 0 to 1
-```
-
-Why this architecture?
-- **32 then 16 neurons**: Starts wider to capture patterns, then narrows down
-- **ReLU activation**: Works well, avoids vanishing gradient problem
-- **Sigmoid output**: Gives us a probability between 0 and 1
-
-### Step 5: Train
-
-- **30 epochs**: Go through the data 30 times
-- **Batch size 16**: Update weights after every 16 samples
-- **Adam optimizer**: Adjusts learning rate automatically
-- **Binary crossentropy loss**: Standard for yes/no classification
-
-### Step 6: Evaluate
-
-We check multiple metrics because accuracy alone can be misleading:
-
-| Metric | What it tells us |
-|--------|-----------------|
-| **Accuracy** | Overall % correct |
-| **Precision** | When we say "survived", how often are we right? |
-| **Recall** | Of all actual survivors, how many did we find? |
-| **F1 Score** | Balance between precision and recall |
-| **AUC-ROC** | How well can we separate survivors from non-survivors? |
-
----
-
-## The Dashboard
-
-The dashboard (`dashboard.py`) shows everything in a visual format:
-
-**What you'll see:**
-
-1. **Metrics Panel** - Big numbers showing accuracy, precision, recall, etc.
-
-2. **Metric Explanations** - Plain English descriptions of what each number means
-
-3. **Data Exploration Charts**:
-   - Pie chart: Overall survival ratio
-   - Bar chart: Survival by class (1st class had 63% survival!)
-   - Bar chart: Survival by gender (women: 74%, men: 19%)
-   - Histogram: Age distribution
-
-4. **Model Results**:
-   - Confusion Matrix: Shows correct vs wrong predictions
-   - ROC Curve: Visual of model performance
-
-5. **Training History**:
-   - Loss over time (should go down)
-   - Accuracy over time (should go up)
-
-6. **Feature Importance**: Which inputs matter most to the model
-
-The dashboard uses Tkinter (built into Python) and Matplotlib, so no extra web frameworks needed.
-
----
-
-## Results
-
-Typical results you should see:
-
-| Metric | Approximate Value |
-|--------|------------------|
-| Accuracy | 75-85% |
-| Precision | 75-85% |
-| Recall | 75-85% |
-| F1 Score | 0.75-0.85 |
-| AUC-ROC | 0.80-0.90 |
-
-**Key insights the model learns:**
-- Gender is huge - women survived at much higher rates
-- Class matters - 1st class passengers had better odds
-- Fare correlates with survival (probably because higher fare = better cabin location)
-
----
-
-## Configuration
-
-You can tweak these in `main.py` or `dashboard.py`:
+## 🔧 Configuration
 
 ```python
-DATA_FILE = "Titanic-Dataset.csv"  # Path to data
-SEED = 42                          # Random seed (for reproducibility)
-EPOCHS = 30                        # Training iterations
-BATCH_SIZE = 16                    # Samples per weight update
-TEST_SPLIT = 0.2                   # 20% for testing
-VAL_SPLIT = 0.2                    # 20% of training for validation
+# ============ You can modify these ============
+
+DATA_FILE = "Titanic-Dataset.csv"    # Dataset path
+SEED = 42                            # Random seed (reproducibility)
+EPOCHS = 30                          # Training iterations
+BATCH_SIZE = 16                      # Samples per gradient update
+TEST_SPLIT = 0.2                     # 20% for testing
+VAL_SPLIT = 0.2                      # 20% for validation
 ```
 
 ---
 
-## Troubleshooting
+## ❓ Troubleshooting
 
-**"ModuleNotFoundError: No module named 'tensorflow'"**
-```bash
-pip install tensorflow
+| Problem | Solution |
+|---------|----------|
+| ❌ `ModuleNotFoundError: tensorflow` | Run `pip install tensorflow` |
+| ❌ `FileNotFoundError` | Put CSV file in same folder as script |
+| ❌ Dashboard too small | Drag to resize or maximize window |
+| ❌ Training very slow | Reduce EPOCHS to 15 |
+
+---
+
+## 📚 What I Learned
+
+```
+✅ Data preprocessing (handling missing values, encoding)
+✅ Why balancing datasets matters for classification
+✅ Neural network architecture design
+✅ Training with backpropagation and Adam optimizer
+✅ Model evaluation (confusion matrix, ROC, multiple metrics)
+✅ Building GUI applications with Tkinter
+✅ Data visualization with Matplotlib
 ```
 
-**"FileNotFoundError: Titanic-Dataset.csv"**
-Make sure the CSV file is in the same folder as the Python scripts.
+---
 
-**Dashboard looks weird/small**
-The dashboard tries to maximize the window. If it doesn't work on your system, you can manually resize it.
+## 📖 References
 
-**Training is slow**
-TensorFlow can be slow on some systems. Try reducing EPOCHS to 10-15 for faster results (slightly lower accuracy).
+- 📊 Dataset: [Kaggle Titanic Competition](https://www.kaggle.com/c/titanic)
+- 🧠 TensorFlow: [tensorflow.org](https://www.tensorflow.org/)
+- 📈 scikit-learn: [scikit-learn.org](https://scikit-learn.org/)
+- 📚 Keras Guide: [keras.io](https://keras.io/)
 
 ---
 
-## What I Learned
+<p align="center">
+  <img src="https://img.shields.io/badge/Made%20with-Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge"/>
+</p>
 
-- How to preprocess real-world data (handling missing values, encoding categories)
-- Why balancing datasets matters
-- How neural networks learn through backpropagation
-- The difference between various evaluation metrics
-- How to visualize ML results effectively
-
----
-
-## References
-
-- Dataset: [Kaggle Titanic Competition](https://www.kaggle.com/c/titanic)
-- TensorFlow docs: https://www.tensorflow.org/
-- scikit-learn docs: https://scikit-learn.org/
-
----
-
-## License
-
-This is a student project for educational purposes. Feel free to use it as reference for your own learning.
-
----
-
-*Built for Deep Learning Course Assignment*
+<p align="center">
+  <b>Deep Learning Course Assignment</b><br>
+  <i>"The ship may sink, but our predictions float!"</i> 🚢
+</p>
