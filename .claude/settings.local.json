@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout:*)",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(pip show:*)",
+      "Bash(python capture_screenshot.py:*)",
+      "Bash(dir:*)",
+      "Bash(del \"D:\\\\VS Code\\\\Project\\\\Titanic mlp survival prediction\\\\capture_screenshot.py\")",
+      "Bash(del \"D:\\\\VS Code\\\\Project\\\\Titanic mlp survival prediction\\\\assets\\\\dashboard_screenshot.png\")"
+    ]
+  }
+}
