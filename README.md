@@ -205,13 +205,27 @@ Run `python dashboard.py` to launch the interactive GUI:
 
 ---
 
-## ❓ Troubleshooting
+## 📖 Understanding the Metrics
 
-| Problem | Solution |
-|---------|----------|
-| `ModuleNotFoundError: tensorflow` | `pip install tensorflow` |
-| `FileNotFoundError: Titanic-Dataset.csv` | Ensure CSV is in same folder |
-| Dashboard window too small | Maximize or drag to resize |
+| Metric | What It Measures | In Simple Terms |
+|--------|------------------|-----------------|
+| **Accuracy** | Overall correctness | Out of 100 passengers, how many did we predict correctly? |
+| **Precision** | Quality of positive predictions | When we say "survived", how often are we right? |
+| **Recall** | Coverage of actual positives | Of all survivors, how many did we find? |
+| **F1 Score** | Balance of Precision & Recall | A single score combining both (harmonic mean) |
+| **AUC-ROC** | Model's discrimination ability | How well can the model distinguish survivors from non-survivors? |
+
+### Confusion Matrix Explained
+
+```
+                    PREDICTED
+                 |  Died  | Survived |
+      -----------+--------+----------+
+       Died      |   TN   |    FP    |    TN = Correctly predicted death
+ACTUAL           +--------+----------+    FP = Wrongly predicted survival
+       Survived  |   FN   |    TP    |    FN = Missed survivors
+      -----------+--------+----------+    TP = Correctly predicted survival
+```
 
 ---
 
