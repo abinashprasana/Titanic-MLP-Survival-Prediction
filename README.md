@@ -156,11 +156,13 @@ python dashboard.py
 
 | Metric | Score | Description |
 |--------|-------|-------------|
-| 🎯 **Accuracy** | ~80% | Overall correct predictions |
-| 🔍 **Precision** | ~78% | Correct "survived" predictions |
-| 📡 **Recall** | ~82% | Actual survivors found |
-| ⚖️ **F1 Score** | ~0.80 | Balance of precision & recall |
-| 📊 **AUC-ROC** | ~0.85 | Discrimination ability |
+| 🎯 **Accuracy** | 75% | Overall correct predictions |
+| 🔍 **Precision** | 76% | Correct "survived" predictions |
+| 📡 **Recall** | 74% | Actual survivors found |
+| ⚖️ **F1 Score** | 0.75 | Balance of precision & recall |
+| 📊 **AUC-ROC** | 0.82 | Discrimination ability |
+
+From the saved run on 137 test passengers (`confusion_matrix.png` and `roc_curve.png`). A new run can differ slightly.
 
 ### Key Insights
 
@@ -185,7 +187,7 @@ Run `python dashboard.py` to launch the interactive GUI:
 +-----------------------------------------------------------------------+
 |                                                                       |
 |   +----------+   +----------+   +----------+   +----------+           |
-|   |  ~80%    |   |  ~78%    |   |  ~82%    |   |  ~0.85   |           |
+|   |   75%    |   |   76%    |   |   74%    |   |   0.82   |           |
 |   | Accuracy |   |Precision |   |  Recall  |   | AUC-ROC  |           |
 |   +----------+   +----------+   +----------+   +----------+           |
 |                                                                       |
